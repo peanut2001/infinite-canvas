@@ -16,3 +16,4 @@ description: 已实现、仍需人工确认的关键场景
 | CLI 多开页面 | CLI 本地版同时打开 4 个以上工作台页面：每个页面都能正常加载，渠道设置里的赞助商图标立即显示；在一个页面保存作品，其他页面同步更新；外部 Agent 通过 MCP 能读取并操作当前聚焦的画布；停止并重新启动服务后，页面自动恢复连接；源码开发模式下热更新仍正常。 |
 | 项目仓库入口 | 工作台顶部及画布顶部按原比例展示 LIVELY Logo，深色主题下字标清晰、按钮间距协调；点击在新标签页打开 `https://github.com/peanut2001/infinite-canvas`。 |
 | Docker 自动发布 | 向 main 推送 VERSION 为 `v1.0.0` 的提交后，自动创建 `v1.0.0` Tag 与 GitHub Release；`ghcr.io/peanut2001/infinite-canvas` 出现 `1.0.0` 与 `latest` 标签，amd64/arm64 均可拉取并正常运行 1.0 工作台。 |
+| Docker 依赖缓存 | 镜像构建成功一次后，只改源码或文档再次推送：构建日志里 `pnpm fetch` 层显示 `CACHED`，build-push 耗时明显缩短；修改 `pnpm-lock.yaml` 后该层会重新执行，构建出的镜像可正常访问。 |

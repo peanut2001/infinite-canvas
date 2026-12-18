@@ -4,8 +4,11 @@ FROM node:24-bookworm-slim AS web-build
 RUN npm install --global pnpm@12.6.0
 
 WORKDIR /app
+# 依赖下载单独成层：只在 lockfile 或 workspace 配置变化时失效，CI 的 GHA 层缓存可直接复用。
+COPY pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm fetch
 COPY . .
-RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --ignore-scripts --store-dir=/pnpm/store
+RUN pnpm install --offline --frozen-lockfile --ignore-scripts
 RUN pnpm --filter @infinite-canvas/web build
 
 # 运行镜像：只启动静态前端，AI 请求由浏览器前台直连用户自己的接口。
